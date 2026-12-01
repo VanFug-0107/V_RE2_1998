@@ -113,8 +113,8 @@ public class MainActivity extends Activity {
         String docId = uri.getLastPathSegment();
         if (docId != null && docId.contains(":")) {
             String[] split = docId.split(":");
-            String type = split;
-            String subPath = split.length > 1 ? "/" + split : "";
+            String type = split[0];
+            String subPath = split.length > 1 ? "/" + split[1] : "";
 
             if ("primary".equalsIgnoreCase(type)) {
                 return Environment.getExternalStorageDirectory() + subPath;
