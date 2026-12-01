@@ -21,22 +21,26 @@ jobs:
       - name: Build APK with Android SDK & NDK
         run: |
           mkdir -p build obj
-          ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/33.0.2"
-          NDK_CLANG=$(find $ANDROID_HOME/ndk -name "aarch64-linux-android26-clang++" | head -n 1)
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name "android.jar" | sort -V | tail -n 1)
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          NDK_CLANG=$(find "$ANDROID_HOME/ndk" -name "aarch64-linux-android26-clang++" | sort -V | tail -n 1)
 
-          $BUILD_TOOLS/aapt package -f -m -J src -M AndroidManifest.xml -S res -I "$ANDROID_JAR"
+          echo "ANDROID_JAR: $ANDROID_JAR"
+          echo "BUILD_TOOLS: $BUILD_TOOLS"
+          echo "NDK_CLANG: $NDK_CLANG"
+
+          "$BUILD_TOOLS/aapt" package -f -m -J src -M AndroidManifest.xml -S res -I "$ANDROID_JAR"
           javac -d obj -classpath "$ANDROID_JAR" -sourcepath src src/com/vanfug/re2/*.java
-          $BUILD_TOOLS/d8 --output build/ obj/com/vanfug/re2/*.class
+          "$BUILD_TOOLS/d8" --output build/ obj/com/vanfug/re2/*.class
 
           mkdir -p build/lib/arm64-v8a
-          $NDK_CLANG -shared -fPIC jni/re2_core.cpp -o build/lib/arm64-v8a/libre2port.so -llog
+          "$NDK_CLANG" -shared -fPIC jni/re2_core.cpp -o build/lib/arm64-v8a/libre2port.so -llog
 
-          $BUILD_TOOLS/aapt package -f -M AndroidManifest.xml -S res -I "$ANDROID_JAR" -F build/app.unsigned.apk build
-          cd build && $BUILD_TOOLS/aapt add app.unsigned.apk lib/arm64-v8a/libre2port.so && cd ..
+          "$BUILD_TOOLS/aapt" package -f -M AndroidManifest.xml -S res -I "$ANDROID_JAR" -F build/app.unsigned.apk build
+          cd build && "$BUILD_TOOLS/aapt" add app.unsigned.apk lib/arm64-v8a/libre2port.so && cd ..
 
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=VanFug,O=Android,C=US"
-          $BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --out RE2_Native_Port.apk build/app.unsigned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks debug.keystore --ks-pass pass:android --out RE2_Native_Port.apk build/app.unsigned.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
