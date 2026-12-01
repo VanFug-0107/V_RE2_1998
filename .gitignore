@@ -1,0 +1,7 @@
+build/
+obj/
+*.apk
+*.dex
+*.so
+*.keystore
+src/com/vanfug/re2/R.java

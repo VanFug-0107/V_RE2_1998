@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#120202"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RESIDENT EVIL 2 (1998)"
+        android:textColor="#D32F2F"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="STATUS: WAITING FOR PERMISSIONS &amp; GAME DATA"
+        android:textColor="#9E9E9E"
+        android:textSize="13sp"
+        android:layout_marginBottom="28dp" />
+
+    <Button
+        android:id="@+id/btnPermission"
+        android:layout_width="320dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="14dp"
+        android:background="#4A0808"
+        android:text="1. GRANT FILE ACCESS"
+        android:textColor="#FFCDD2"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnSelectFolder"
+        android:layout_width="320dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="14dp"
+        android:background="#6B0B0B"
+        android:text="2. SELECT RE2 PC FOLDER"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnLaunch"
+        android:layout_width="320dp"
+        android:layout_height="56dp"
+        android:background="#B71C1C"
+        android:text="3. LAUNCH GAME"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:enabled="false"
+        android:alpha="0.4" />
+
+</LinearLayout>
