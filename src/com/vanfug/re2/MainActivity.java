@@ -112,9 +112,10 @@ public class MainActivity extends Activity {
     private String getFullPathFromTreeUri(Uri uri) {
         String docId = uri.getLastPathSegment();
         if (docId != null && docId.contains(":")) {
-            String[] split = docId.split(":");
-            String type = split[0];
-            String subPath = split.length > 1 ? "/" + split[1] : "";
+            int colonIdx = docId.indexOf(':');
+            String type = docId.substring(0, colonIdx);
+            String relPath = docId.substring(colonIdx + 1);
+            String subPath = relPath.isEmpty() ? "" : "/" + relPath;
 
             if ("primary".equalsIgnoreCase(type)) {
                 return Environment.getExternalStorageDirectory() + subPath;
@@ -124,7 +125,7 @@ public class MainActivity extends Activity {
 
                 File mntDir = new File("/mnt/media_rw/" + type + subPath);
                 if (mntDir.exists()) return mntDir.getAbsolutePath();
-                
+
                 return "/storage/" + type + subPath;
             }
         }
